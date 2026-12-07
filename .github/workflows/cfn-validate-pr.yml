@@ -60,4 +60,5 @@ jobs:
         run: |
           stack_name="pr-test-stack-${{ github.event.pull_request.number }}"
           aws cloudformation delete-stack --stack-name $stack_name
+          aws cloudformation wait stack-delete-complete --stack-name $stack_name
 
