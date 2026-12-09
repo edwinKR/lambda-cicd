@@ -8,21 +8,18 @@ GitHub Actions workflows that deploy a Python Lambda function on pushes to `main
 
 - AWS account; all workflows use region `us-east-1`
 - An existing Lambda function named `my-test-cicd-lambda` (runtime `python3.12`, handler `lambda_function.lambda_handler`)
-- IAM credentials allowed to run CloudFormation `validate-template`/`deploy`/`delete-stack`, create and delete tagged S3 buckets, and `lambda:UpdateFunctionCode` [TODO: verify exact IAM policy]
+- IAM credentials allowed to run CloudFormation `validate-template`/`deploy`/`delete-stack`, create and delete tagged S3 buckets, and `lambda:UpdateFunctionCode` (currently broad admin credentials; planned: OIDC with a least-privilege role)
 
 ## Setup
 
-Add these GitHub repository secrets (Settings > Secrets and variables > Actions):
+Add these GitHub repository secrets:
 
 | Secret | Used by |
 |---|---|
 | `AWS_ACCESS_KEY_ID` | both workflows |
 | `AWS_SECRET_ACCESS_KEY` | both workflows |
 
-Hardcoded values to change when forking:
-
-- Bucket name suffix `ekim20261204` in `cloudformation/s3-bucket.yml`
-- Function name `my-test-cicd-lambda` in `lambda-deploy.yml`
+When forking, change the bucket name suffix in `cloudformation/s3-bucket.yml`.
 
 ## Workflows
 
@@ -69,7 +66,7 @@ aws cloudformation delete-stack --stack-name pr-test-stack-<PR number> --region 
 ## Security
 
 - Credentials come only from GitHub secrets. Do not commit access keys, `.env`, or account IDs.
-- [TODO: replace stored access keys with GitHub OIDC and a least-privilege IAM role]
+- Planned: replace stored access keys with OIDC and a least-privilege IAM role. [TODO]
 
 ## Project structure
 
